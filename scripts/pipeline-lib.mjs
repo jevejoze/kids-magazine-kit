@@ -141,7 +141,8 @@ export function createPipeline(issueArg) {
   // 没有 sections 的旧任务书照旧：creature、think 看同名布尔字段，单词屋、英文三关是可选栏目
   const brief = () => { try { return has("brief.json") ? read("brief.json") : null; } catch { return null; } };
   const inIssue = id => scheduledIn(brief(), id);
-  const skipped = s => inIssue(s.section) === false;
+  // 后来加的栏目（不在 LEGACY 里，比如浣熊急转弯）只在任务书的 sections 里排了才做；没有 sections 的旧任务书算本期不出
+  const skipped = s => inIssue(s.section) === false || (!!s.section && !LEGACY[s.section] && inIssue(s.section) === undefined);
   const optional = s => !!(LEGACY[s.section]?.optional && inIssue(s.section) === undefined);
   const useCreature = () => has("creature.json") && (inIssue("creature") ?? !has("brief.json"));
   const useThink = () => has("think.json") && (inIssue("think") ?? !has("brief.json"));
@@ -249,6 +250,7 @@ export function createPipeline(issueArg) {
       const storyTbc = plain(src("story.json").tbc);
       const newsWords = (src("news.json").items ?? []).map(i => i.word?.en).filter(Boolean);
       const serialSrc = src("serial.json");
+      const riddleSrc = src("riddle.json"), riddleCount = () => riddleSrc.chain?.parts?.length || riddleSrc.items?.length || 0;
       pages.forEach(p => {
         const kind = order[p.card - 1];
         need(p.thread && len(p.thread) <= 30, "narration", `第 ${p.card} 页缺 thread（这一页的主线，≤ 30 字），先定主线再写台词`);
@@ -268,9 +270,11 @@ export function createPipeline(issueArg) {
           const limit = Math.max(2, Math.floor(p.lines.length / 4));
           need(copied.length <= limit, "narration", `第 ${p.card} 页有 ${copied.length} 句照着页面念（连续 10 字相同），最多 ${limit} 句，换成口语、拆给角色接：${copied.map(l => l.text).slice(0, 3).join(" / ")}`);
         }
-        need(p.lines.filter(l => (l.pause ?? 0) >= 3).length <= 1, "narration", `第 ${p.card} 页停顿 ≥ 3 秒的地方超过 1 处`);
+        // 急转弯每道题念完都停 5 秒让孩子猜（平日 2 题，周日连环题最多 3 小题），别的页只留一处长停顿
+        const longPauses = kind === "riddle" ? 3 : 1;
+        need(p.lines.filter(l => (l.pause ?? 0) >= 3).length <= longPauses, "narration", `第 ${p.card} 页停顿 ≥ 3 秒的地方超过 ${longPauses} 处`);
         const zhText = p.lines.filter(l => l.lang === "zh").map(l => l.text);
-        if (!["story", "challenge", "serial"].includes(kind)) {
+        if (!["story", "challenge", "serial", "riddle"].includes(kind)) {
           const nums = new Set(zhText.flatMap(t => t.match(NUM_UNIT) ?? []).filter(m => !m.includes("几")));
           const cap = kind === "news" ? 3 : 1;
           need(nums.size <= cap, "narration", `第 ${p.card} 页有 ${nums.size} 个数字（${[...nums].join("、")}），${kind === "news" ? "每条新闻" : "一页"}只留主线那一个，配一个摸得着的比较`);
@@ -282,7 +286,7 @@ export function createPipeline(issueArg) {
         // 这一页自己的讲读规矩交给它的栏目包：checkNarration(lines, ctx)（规矩 7、11、12、13、16、17）
         {
           const pack = packFor(kind, registry, has("issue.json") ? read("issue.json") : {});
-          const narrationCtx = { keywords: newsWords, sendNote: brief()?.send_note, crewWho: serialSrc.crew?.who };
+          const narrationCtx = { keywords: newsWords, sendNote: brief()?.send_note, crewWho: serialSrc.crew?.who, riddleCount: riddleCount() };
           if (pack && existsSync(join(pack.dir, "check.mjs"))) {
             const { checkNarration } = require(join(pack.dir, "check.mjs"));
             checkNarration?.(p.lines, narrationCtx).forEach(m => problems.push(`[narration] 第 ${p.card} 页${m}`));
