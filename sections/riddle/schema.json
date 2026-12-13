@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "浣熊急转弯 riddle.json",
+  "type": "object",
+  "required": ["title", "taunt_zh"],
+  "properties": {
+    "_meta": { "type": "object", "properties": { "ticket": { "type": "string", "pattern": "^[a-f0-9]{64}$" } } },
+    "title": { "type": "string", "const": "🦝 浣熊急转弯" },
+    "taunt_zh": { "type": "string", "minLength": 1, "maxLength": 16 },
+    "items": {
+      "type": "array",
+      "description": "平日 2 题：第 1 题 ⭐，第 2 题 ⭐⭐ 或 ⭐⭐⭐。连环题那天留空",
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "required": ["id", "level", "q", "a", "why"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^(r\\d{3}|g\\d{3,})$", "description": "题库 riddles.json 的题号；自编新题用 g 开头" },
+          "level": { "type": "integer", "minimum": 1, "maximum": 3 },
+          "q": { "type": "string", "minLength": 1, "maxLength": 45 },
+          "hint": { "type": "string", "maxLength": 12 },
+          "a": { "type": "string", "minLength": 1, "maxLength": 16 },
+          "why": { "type": "string", "minLength": 1, "maxLength": 36 },
+          "also_ok": { "type": "string", "description": "第二个同样说得通的答案，页面上写“你说 X 也算对！”" },
+          "crew": { "type": "string", "description": "题卡旁边的角色，写法同其他栏目，例如 owl:think:110" }
+        }
+      }
+    },
+    "chain": {
+      "type": ["object", "null"],
+      "description": "周日连环题：items 留空时用",
+      "required": ["id", "parts", "why"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^(c\\d{2,}|g\\d{3,})$" },
+        "parts": {
+          "type": "array", "minItems": 2, "maxItems": 3,
+          "items": { "type": "object", "required": ["q", "a"], "properties": { "q": { "type": "string", "maxLength": 45 }, "a": { "type": "string" } } }
+        },
+        "why": { "type": "string", "maxLength": 36 }
+      }
+    },
+    "invite": { "type": "string", "maxLength": 20, "description": "只在周日用：轮到你出题" }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "id": "riddle",
+  "title": "浣熊急转弯",
+  "consumes": [],
+  "params": {},
+  "rules": ["no-visible-pedagogy"],
+  "image_policy": "private-ok",
+  "narration": { "lines": 12 },
+  "state": null
+}

@@ -1,0 +1,34 @@
+/* 浣熊急转弯 · 页面 id 是 #riddle，卡片在里面的 .card */
+#riddle .card{background:#FFF3DC}
+#riddle .card .dots{opacity:.3}
+#riddle .card>.top,#riddle .card>.taunt,#riddle .card>.qs,#riddle .card>.invite,#riddle .card>.answer-key,#riddle .card>.foot{flex-shrink:0}
+#riddle .card .taunt{display:flex;align-items:center;gap:22px;margin-top:18px;padding:0 8px}
+#riddle .card .taunt .ch{flex-shrink:0;filter:drop-shadow(0 4px 0 rgba(74,59,50,.1))}
+#riddle .card .taunt .bub{font-size:34px;line-height:1.35;flex:1;min-width:0;width:auto;margin:0;background:#FFFDF7;border:3px solid var(--ink);border-radius:20px;box-shadow:0 4px 0 #EBCB92;padding:14px 22px;position:relative}
+#riddle .card .taunt .bub:before{content:"";position:absolute;left:-12px;top:30px;border-top:9px solid transparent;border-bottom:9px solid transparent;border-right:12px solid var(--ink)}
+#riddle .card .taunt .bub:after{content:"";position:absolute;left:-7px;top:31px;border-top:8px solid transparent;border-bottom:8px solid transparent;border-right:9px solid #FFFDF7;inset:auto;margin:0}
+#riddle .card .taunt-text{display:block}
+#riddle .card .qs{display:flex;flex-direction:column;gap:22px;margin-top:22px}
+#riddle .card .rq{background:#FFFDF9;border:3px solid var(--ink);border-radius:26px;box-shadow:0 6px 0 #EBCB92;padding:20px 28px 24px}
+#riddle .card .rq.l2,#riddle .card .rq.l3{box-shadow:0 6px 0 #F2B37A}
+#riddle .card .rq-head{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+#riddle .card .rq-head .no{font-size:26px;background:#FFD45C;border:3px solid var(--ink);border-radius:999px;padding:2px 18px}
+#riddle .card .rq-head .stars{font-size:24px}
+#riddle .card .rq-head .tip{font-size:22px;color:var(--soft);margin-left:auto}
+#riddle .card .rq-body{display:flex;align-items:center;gap:18px}
+#riddle .card .rq .q{flex:1;min-width:0;font-size:42px;line-height:1.35}
+#riddle .card .rq .crew{flex:0 0 auto}
+#riddle .card .rq .hint{margin-top:10px;font-size:26px;color:#8A6A3A}
+#riddle .card .rq.chain .parts{list-style:none;counter-reset:part;display:flex;flex-direction:column;gap:14px}
+#riddle .card .rq.chain .parts li{counter-increment:part;display:flex;gap:14px;font-size:38px;line-height:1.35}
+#riddle .card .rq.chain .parts li:before{content:counter(part);flex:0 0 44px;height:44px;margin-top:4px;border-radius:50%;background:#FFE7A8;border:3px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:24px}
+#riddle .card .invite{margin-top:18px;font-size:30px;text-align:center}
+#riddle .card .answer-key{margin:auto 0 16px;padding:12px 20px;border:2px dashed #D9BF8C;border-radius:14px}
+#riddle .card .answer-content{transform:rotate(180deg);font-size:24px;line-height:1.45;color:#7A6650}
+#riddle .card .answer-content>b{display:block;font-size:18px;font-weight:400;color:#9C8A72;margin-bottom:4px}
+#riddle .card .answer-content p{margin:2px 0}
+#riddle .card .answer-content p>b{font-weight:600;margin-right:6px}
+#riddle .card .answer-content .why{margin-left:10px;color:#93806A}
+#riddle .card .answer-content .also{margin-left:10px;color:#B0612E}
+#riddle .card .answer-content .known{margin-top:6px;font-size:20px;color:#9C8A72}
+#riddle .card .foot{margin-top:0;font-size:24px}
