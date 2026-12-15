@@ -1,5 +1,5 @@
 // Shared structural contracts and domain constants. Editorial checks remain in pipeline-lib.mjs.
-export const PAGE_KEYS = ["cover", "comic", "creature", "words", "story", "challenge", "news", "check", "serial", "think", "mailbox"];
+export const PAGE_KEYS = ["cover", "comic", "creature", "words", "story", "challenge", "news", "check", "serial", "riddle", "think", "mailbox"];
 export const CARD_IDS = { cover: "c1", comic: "c2", creature: "cdeep", words: "c3", story: "c4", challenge: "c5", news: "cnews", check: "ccheck", serial: "cserial", think: "cthink", mailbox: "c6" };
 export const PAGE_TITLES = { cover: "封面", comic: "今日一问", creature: "传说怪物档案", words: "单词屋", story: "小剧场", challenge: "挑战", news: "环球小报", check: "真的假的", serial: "经典连载", think: "周末思辨", mailbox: "信箱" };
 export const NARRATION_MAX_LINES = { cover: 12, comic: 26, creature: 14, words: 22, story: 30, challenge: 12, news: 24, check: 12, serial: 20, think: 14, mailbox: 10 };
